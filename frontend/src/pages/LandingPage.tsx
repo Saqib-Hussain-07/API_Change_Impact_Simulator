@@ -163,6 +163,7 @@ export function LandingPage() {
   const [selectedPersona, setSelectedPersona] = useState<'admin' | 'mobile' | 'analytics'>('admin');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('overview');
 
   useEffect(() => {
@@ -173,6 +174,7 @@ export function LandingPage() {
         setScrollProgress(Math.min(100, Math.max(0, progress)));
       }
       setShowBackToTop(window.scrollY > 400);
+      setScrolledPastHero(window.scrollY > window.innerHeight * 0.75);
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -247,29 +249,51 @@ export function LandingPage() {
       />
 
       {/* ── Main Navigation ── */}
-      <header className="sticky top-0 z-50 bg-[#09090b]/85 backdrop-blur-md border-b border-white/10 text-white">
-        <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-          {/* Logo */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolledPastHero
+            ? 'bg-white/90 backdrop-blur-md border-b border-black/10 text-black'
+            : 'bg-transparent text-white'
+        }`}
+      >
+        <nav aria-label="Main navigation" className="w-full px-5 sm:px-8 h-16 flex items-center justify-between">
+          {/* Logo (Left Corner) */}
           <a href="#overview" className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-white text-black flex items-center justify-center font-bold flex-shrink-0">
+            <div
+              className={`w-7 h-7 rounded-md flex items-center justify-center font-bold flex-shrink-0 transition-colors ${
+                scrolledPastHero ? 'bg-black text-white' : 'bg-white text-black'
+              }`}
+            >
               <BrandLogo className="w-4 h-4" />
             </div>
-            <span className="font-bold text-sm tracking-tight text-white uppercase font-mono">
+            <span
+              className={`font-bold text-sm tracking-tight uppercase font-mono transition-colors ${
+                scrolledPastHero ? 'text-black' : 'text-white'
+              }`}
+            >
               N Differ
             </span>
           </a>
 
-          {/* Actions */}
+          {/* Actions (Right Corner) */}
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
-                <span className="hidden sm:inline-block text-xs text-zinc-400 font-mono">
+                <span
+                  className={`hidden sm:inline-block text-xs font-mono transition-colors ${
+                    scrolledPastHero ? 'text-zinc-600' : 'text-zinc-400'
+                  }`}
+                >
                   {currentUser?.email}
                 </span>
                 <button
                   type="button"
                   onClick={() => navigate('/app')}
-                  className="inline-flex items-center rounded-lg bg-white text-black hover:bg-zinc-200 transition-colors text-xs font-semibold py-1.5 px-3.5"
+                  className={`inline-flex items-center rounded-lg transition-colors text-xs font-semibold py-1.5 px-3.5 ${
+                    scrolledPastHero
+                      ? 'bg-black text-white hover:bg-zinc-800'
+                      : 'bg-white text-black hover:bg-zinc-200'
+                  }`}
                 >
                   <span>Open console</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
@@ -280,14 +304,22 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="text-xs text-zinc-300 hover:text-white px-2.5 py-1.5 rounded transition-colors font-medium"
+                  className={`text-xs px-2.5 py-1.5 rounded transition-colors font-medium ${
+                    scrolledPastHero
+                      ? 'text-zinc-600 hover:text-black'
+                      : 'text-zinc-300 hover:text-white'
+                  }`}
                 >
                   Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOneClickLogin('admin')}
-                  className="inline-flex items-center rounded-lg bg-white text-black hover:bg-zinc-200 transition-colors text-xs font-semibold py-1.5 px-3.5"
+                  className={`inline-flex items-center rounded-lg transition-colors text-xs font-semibold py-1.5 px-3.5 ${
+                    scrolledPastHero
+                      ? 'bg-black text-white hover:bg-zinc-800'
+                      : 'bg-white text-black hover:bg-zinc-200'
+                  }`}
                 >
                   <span>Launch demo</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
@@ -302,7 +334,7 @@ export function LandingPage() {
       <BackgroundPaths theme="dark">
         <section
           id="overview"
-          className="min-h-[calc(100svh-3.5rem)] scroll-mt-14 snap-start flex flex-col justify-between py-10 border-b border-white/10 relative"
+          className="min-h-svh scroll-mt-0 snap-start flex flex-col justify-between pt-20 pb-10 border-b border-white/10 relative"
         >
           <div className="hidden sm:block h-6" aria-hidden="true" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 my-auto">
@@ -376,8 +408,7 @@ export function LandingPage() {
 
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 my-auto">
           <div className="mb-8">
-            <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">+ [01] Interactive demo</span>
-            <h2 className="text-2xl font-bold text-black tracking-tight mt-1">
+            <h2 className="text-2xl font-bold text-black tracking-tight">
               Simulate spec mutations and contract validation
             </h2>
             <p className="text-xs text-zinc-600 mt-1 max-w-2xl">
@@ -541,8 +572,7 @@ export function LandingPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">+ [02] System architecture</span>
-            <h2 className="text-2xl font-bold text-black tracking-tight mt-1">
+            <h2 className="text-2xl font-bold text-black tracking-tight">
               How the verification engine works
             </h2>
             <p className="text-xs text-zinc-600 mt-1 max-w-2xl">
@@ -556,10 +586,7 @@ export function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Card 1 */}
-            <div className="md:col-span-2 vyro-card p-5 flex flex-col justify-between relative group">
-              <span className="absolute top-3 right-3 font-mono text-[10px] text-zinc-400 group-hover:text-black transition-colors select-none font-semibold">
-                + [ 01 // PARSE ]
-              </span>
+            <div className="md:col-span-2 vyro-card p-5 flex flex-col justify-between">
               <div>
                 <div className="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center mb-3">
                   <GitCompare className="w-4 h-4 stroke-[2.2]" />
@@ -582,10 +609,7 @@ export function LandingPage() {
             </div>
 
             {/* Card 2 */}
-            <div className="vyro-card p-5 flex flex-col justify-between relative group">
-              <span className="absolute top-3 right-3 font-mono text-[10px] text-zinc-400 group-hover:text-black transition-colors select-none font-semibold">
-                + [ 02 // GRAPH ]
-              </span>
+            <div className="vyro-card p-5 flex flex-col justify-between">
               <div>
                 <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-300 text-black flex items-center justify-center mb-3">
                   <Users className="w-4 h-4 stroke-[2.2]" />
@@ -604,10 +628,7 @@ export function LandingPage() {
             </div>
 
             {/* Card 3 */}
-            <div className="vyro-card p-5 flex flex-col justify-between relative group">
-              <span className="absolute top-3 right-3 font-mono text-[10px] text-zinc-400 group-hover:text-black transition-colors select-none font-semibold">
-                + [ 03 // MOCK ]
-              </span>
+            <div className="vyro-card p-5 flex flex-col justify-between">
               <div>
                 <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-300 text-black flex items-center justify-center mb-3">
                   <Cpu className="w-4 h-4 stroke-[2.2]" />
@@ -627,10 +648,7 @@ export function LandingPage() {
             </div>
 
             {/* Card 4 */}
-            <div className="vyro-card p-5 flex flex-col justify-between relative group">
-              <span className="absolute top-3 right-3 font-mono text-[10px] text-zinc-400 group-hover:text-black transition-colors select-none font-semibold">
-                + [ 04 // GATE ]
-              </span>
+            <div className="vyro-card p-5 flex flex-col justify-between">
               <div>
                 <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-300 text-black flex items-center justify-center mb-3">
                   <Shield className="w-4 h-4 stroke-[2.2]" />
@@ -649,10 +667,7 @@ export function LandingPage() {
             </div>
 
             {/* Card 5 */}
-            <div className="vyro-card p-5 flex flex-col justify-between relative group">
-              <span className="absolute top-3 right-3 font-mono text-[10px] text-zinc-400 group-hover:text-black transition-colors select-none font-semibold">
-                + [ 05 // CI/CD ]
-              </span>
+            <div className="vyro-card p-5 flex flex-col justify-between">
               <div>
                 <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-300 text-black flex items-center justify-center mb-3">
                   <Code2 className="w-4 h-4 stroke-[2.2]" />
@@ -682,7 +697,7 @@ export function LandingPage() {
           <InkOrbitFeatures
             theme="light"
             brand="DIFFER ENGINE"
-            tag="+ [04] Contract pipeline"
+            tag=""
             title="Real-time *Contract*\nIntelligence & Release Gates"
             collaboration={{
               title: "Multi-Consumer Contracts",
@@ -714,8 +729,7 @@ export function LandingPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">+ [03] Role-based access</span>
-            <h2 className="text-2xl font-bold text-black tracking-tight mt-1">
+            <h2 className="text-2xl font-bold text-black tracking-tight">
               Dedicated interfaces for producers and consumers
             </h2>
           </div>

@@ -93,20 +93,17 @@ export function DashboardPage() {
             {/* Pipeline Step Visualizer */}
             <div className="grid grid-cols-3 gap-2 mt-6 p-3 rounded-xl bg-zinc-50 border border-black/10 font-mono text-[11px]">
               <div className="p-2.5 rounded-lg bg-white border border-black/10 shadow-xs">
-                <span className="text-[9px] text-zinc-500 block font-semibold">STEP 01</span>
-                <span className="text-black font-semibold flex items-center gap-1.5 mt-1">
+                <span className="text-black font-semibold flex items-center gap-1.5">
                   <FileCode className="w-3.5 h-3.5 text-zinc-500" /> Ingestion
                 </span>
               </div>
               <div className="p-2.5 rounded-lg bg-white border border-black/10 shadow-xs">
-                <span className="text-[9px] text-zinc-500 block font-semibold">STEP 02</span>
-                <span className="text-black font-semibold flex items-center gap-1.5 mt-1">
+                <span className="text-black font-semibold flex items-center gap-1.5">
                   <GitCompare className="w-3.5 h-3.5 text-zinc-500" /> Diff Matrix
                 </span>
               </div>
               <div className="p-2.5 rounded-lg bg-white border border-black/10 shadow-xs">
-                <span className="text-[9px] text-zinc-500 block font-semibold">STEP 03</span>
-                <span className="text-black font-semibold flex items-center gap-1.5 mt-1">
+                <span className="text-black font-semibold flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-zinc-500" /> Blast Radius
                 </span>
               </div>
@@ -321,10 +318,7 @@ export function DashboardPage() {
           onClick={() => navigate('/specs')}
           className="bento-card p-5 cursor-pointer hover:border-black/25 transition-all flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-mono uppercase text-zinc-500 font-semibold tracking-wider">
-              Module 01
-            </span>
+          <div className="flex items-center justify-end mb-3">
             <FileCode className="w-4 h-4 text-zinc-600" />
           </div>
           <div>
@@ -343,10 +337,7 @@ export function DashboardPage() {
           onClick={() => navigate('/diffs')}
           className="bento-card p-5 cursor-pointer hover:border-black/25 transition-all flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-mono uppercase text-zinc-500 font-semibold tracking-wider">
-              Module 02
-            </span>
+          <div className="flex items-center justify-end mb-3">
             <GitCompare className="w-4 h-4 text-zinc-600" />
           </div>
           <div>
@@ -365,10 +356,7 @@ export function DashboardPage() {
           onClick={() => navigate('/consumers')}
           className="bento-card p-5 cursor-pointer hover:border-black/25 transition-all flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-mono uppercase text-zinc-500 font-semibold tracking-wider">
-              Module 03
-            </span>
+          <div className="flex items-center justify-end mb-3">
             <Users className="w-4 h-4 text-zinc-600" />
           </div>
           <div>
@@ -387,10 +375,7 @@ export function DashboardPage() {
           onClick={() => navigate('/audit')}
           className="bento-card p-5 cursor-pointer hover:border-black/25 transition-all flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-mono uppercase text-zinc-500 font-semibold tracking-wider">
-              Module 04
-            </span>
+          <div className="flex items-center justify-end mb-3">
             <Layers className="w-4 h-4 text-zinc-600" />
           </div>
           <div>
